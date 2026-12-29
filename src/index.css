@@ -15,3 +15,16 @@ button:disabled { cursor: not-allowed; }
 .panier li button {
   margin-left: 6px;
 }
+.badge-panier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background-color: #e63946;
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+}
