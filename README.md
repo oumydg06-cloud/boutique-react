@@ -1,75 +1,73 @@
-# React + TypeScript + Vite
+# Mini-boutique React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Présentation du projet
 
-Currently, two official plugins are available:
+Ce projet consiste à créer une mini-boutique en ligne avec React et TypeScript.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+L'application permet de :
+- Afficher un catalogue de produits.
+- Rechercher un produit par son nom.
+- Filtrer les produits par catégorie.
+- Ajouter des produits au panier.
+- Retirer des produits du panier.
+- Afficher le nombre d'articles et le total du panier.
 
-## React Compiler
+## Technologies utilisées
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- CSS
+- Git et GitHub
 
-## Expanding the ESLint configuration
+## Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Cloner le projet :
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/oumydg06-cloud/boutique-react.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Entrer dans le dossier :
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd boutique-react
 ```
+
+Installer les dépendances :
+
+```bash
+npm install
+```
+
+Lancer le projet :
+
+```bash
+npm run dev
+```
+
+Vérifier la compilation :
+
+```bash
+npm run build
+```
+
+## Réponses aux questions
+
+### 1. Combien de fois avez-vous écrit afficherPanier() ou afficherCatalogue() dans l'atelier 1 et dans l'atelier 2 ?
+
+Dans l'atelier 1, il fallait appeler manuellement les fonctions pour actualiser l'affichage du catalogue et du panier après les modifications.
+
+Dans l'atelier 2, React met automatiquement à jour l'affichage lorsque l'état change. Je n'ai donc plus besoin d'appeler manuellement ces fonctions.
+
+### 2. Quels fichiers sont identiques dans les deux ateliers ? Pourquoi ?
+
+Les fichiers `types.ts`, `catalogue.ts`, `outils.ts` et `panier.ts` reprennent les mêmes bases que dans l'atelier 1.
+
+Ils sont conservés parce que les types, les données et les fonctions de calcul restent utiles, même lorsque l'interface est développée avec React.
+
+### 3. Quel est l'avantage de React et quelle difficulté avez-vous rencontrée ?
+
+Un avantage de React est la possibilité de découper l'application en composants réutilisables et de mettre automatiquement à jour l'interface grâce à l'état.
+
+La principale difficulté rencontrée a été de comprendre l'utilisation de `useState`, la communication entre les composants avec les props et la gestion des erreurs d'importation.
